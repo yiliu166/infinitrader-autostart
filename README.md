@@ -14,8 +14,8 @@
 
 https://github.com/yiliu166/infinitrader-autostart/releases/latest
 
-普通电脑直接下 `无限易定时启动_安装.exe`。  
-想自己改脚本，再下 `无限易定时启动.zip`。
+普通电脑直接下 `infinitrader-autostart-setup.exe`。  
+想自己改脚本，再下 `infinitrader-autostart.zip`。
 
 ## 安装界面长这样
 
@@ -25,7 +25,7 @@ https://github.com/yiliu166/infinitrader-autostart/releases/latest
 
 ## 怎么装（推荐安装包）
 
-1. 下载 `无限易定时启动_安装.exe`，双击打开。
+1. 下载 `infinitrader-autostart-setup.exe`，双击打开。
 2. 填你自己的无限易账号和密码。
 3. 核对 `autoupdate.exe` 路径。常见位置是  
    `C:\Program Files\InfiniTrader_WxyAllProgramBetaX64\autoupdate.exe`  

@@ -6,7 +6,7 @@
 
 一、最省事的装法
 
-1. 下载 无限易定时启动_安装.exe，双击。
+1. 下载 infinitrader-autostart-setup.exe，双击。
 2. 填你自己的无限易账号和密码。这两项一开始是空的。
 3. 核对 autoupdate.exe 的路径。默认是：
    C:\Program Files\InfiniTrader_WxyAllProgramBetaX64\autoupdate.exe
