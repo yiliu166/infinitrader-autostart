@@ -1,0 +1,51 @@
+{
+  "_说明": "复制本文件为 config.json 后修改。带 _ 前缀的键仅作注释，程序会忽略。",
+  "environment": "local",
+  "skip_weekends": true,
+  "exe_path": "C:\\Program Files\\InfiniTrader_WxyAllProgramBetaX64\\autoupdate.exe",
+  "account": "",
+  "password": "",
+  "kill_processes": [
+    "autoupdate.exe",
+    "InfiniTrader.exe"
+  ],
+  "click_main_select_all": false,
+  "allow_physical_mouse": true,
+  "timeouts": {
+    "kill_wait": 8,
+    "window_appear": 180,
+    "login": 120,
+    "panel_ready": 120,
+    "panel_layout": 180,
+    "popup_appear": 30,
+    "load_finish": 180,
+    "post_login_settle": 20,
+    "post_load_settle": 2,
+    "post_run_settle": 3,
+    "settlement_wait": 2,
+    "settlement_appear": 8,
+    "settlement_next": 20,
+    "login_verify": 25
+  },
+  "_settlement_count_说明": "单账户保持 1。登录两个期货账户的电脑改成 2，每个账户确认一张结算单，不用另配账号密码。",
+  "settlement_count": 1,
+  "settlement_offsets": {
+    "confirm_ratio": [0.935, 0.95],
+    "confirm_from_bottom_right": [100, 48]
+  },
+  "panel_offsets": {
+    "instance_manager": [111, 55],
+    "select_all": null,
+    "run": [280, 55]
+  },
+  "popup_offsets": {
+    "select_all": [25, 86],
+    "load": [68, 53]
+  },
+  "login_offsets": {
+    "account_field": [507, 130],
+    "password_field": [507, 177],
+    "login_button": [507, 290]
+  },
+  "keep_runs": 30
+}
