@@ -1,20 +1,86 @@
-# InfiniTrader 定时自启动 v2（句柄驱动版）
+# 无限易定时启动
 
-每个**工作日**自动启动无限易、登录、加载全部策略实例并运行。**周六、周日不会启动。** 开发机默认计划任务是工作日 20:30；客户安装包默认 08:30，安装时可以改。
+每个工作日到点，自动打开无限易、登录、把策略加载起来并运行。周六、周日不启动。
 
-本仓库不含任何人的登录账号和密码。下载后复制 `config.example.json` 为 `config.json`，再填你自己的账号和密码。不要把填好的 `config.json` 发回公开仓库。
+客户安装包默认早上 08:30，安装时可以改。这个仓库里开发用的计划任务是工作日 20:30。
 
-客户安装包用 `build_customer_package.ps1` 生成。安装向导里账号和密码是空的，无限易路径默认 `C:\Program Files\InfiniTrader_WxyAllProgramBetaX64\autoupdate.exe`，可以改成自己电脑上的路径。
+下载包和安装包里都没有账号、密码。安装向导里这两项是空的，你填自己的就行。
 
-## 联系作者
+不会装、不会用，直接加微信，备注「定时启动」。
 
-- GitHub：https://github.com/yiliu166
-- 微信：qscl16
-- 使用问题：在本仓库提 Issue，https://github.com/yiliu166/infinitrader-autostart/issues
+## 下载
+
+最新安装包在这里：
+
+https://github.com/yiliu166/infinitrader-autostart/releases/latest
+
+普通电脑直接下 `无限易定时启动_安装.exe`。  
+想自己改脚本，再下 `无限易定时启动.zip`。
+
+## 安装界面长这样
+
+账号、密码是空的。路径默认指向 `autoupdate.exe`，如果这台电脑不是这个位置，改成真实路径。启动时间默认 08:30，可以改。
+
+![安装时填写账号和路径](docs/安装填写账号.png)
+
+## 怎么装（推荐安装包）
+
+1. 下载 `无限易定时启动_安装.exe`，双击打开。
+2. 填你自己的无限易账号和密码。
+3. 核对 `autoupdate.exe` 路径。常见位置是  
+   `C:\Program Files\InfiniTrader_WxyAllProgramBetaX64\autoupdate.exe`  
+   不对就点浏览，选中这个文件。注意选的是 `autoupdate.exe`，不是 `InfiniTrader.exe`。
+4. 启动时间默认 08:30，想改就改。只在工作日启动。
+5. 装完后保持电脑开机，并且已经登录 Windows。到点就会自己开软件、登录、运行策略。
+
+账号密码只存在你这台电脑上，不会上传。
+
+## 不用安装包、自己部署
+
+把整个文件夹拷到无限易安装目录附近即可，`auto_start\v2`、`tools\v2` 都可以。
+
+1. 安装 Python 3.11 或 3.12，勾选 Add to PATH。
+2. 双击 `setup.bat`。
+3. 按提示填账号密码，选要不要先试跑、要不要登记计划任务。
+
+云服务器还要注意：账号保持登录，远程桌面要选「断开」不要「注销」，关掉锁屏和睡眠。
+
+## 周末会不会自己打开？
+
+不会。计划任务只在周一到周五跑。就算手动点到周末，默认也会直接跳过。
+
+想周末试一次，双击 `test_run.bat`。
+
+## 装好之后怎么确认
+
+打开「任务计划程序」，找到 `InfiniAutoStartV2`。能看到下次运行时间，就说明已经登记上了。
+
+到点没起来，先看安装目录里的日志。安装包默认装在：
+
+`C:\Users\你的用户名\AppData\Local\InfiniAutoStartV2`
+
+## 注意
+
+- 电脑要开机，并且已经登录 Windows。锁屏、睡眠后可能点不到界面。
+- 路径必须指向 `autoupdate.exe`。
+- 不要把填好账号密码的 `config.json` 发回公开仓库。
+- 第一次跑完，最好看一眼策略是不是真的运行起来了。
+
+## 加微信
+
+装不上、到点没启动、登录失败，扫下面这个码。备注「定时启动」，我看到就回。
+
+微信号：`qscl16`
+
+![微信二维码](docs/微信.png)
+
+也可以在本仓库提 Issue：https://github.com/yiliu166/infinitrader-autostart/issues
 
 ---
 
----
+# 给会折腾的人看
+
+下面是原来的技术说明，路径、校准、退出码都在这里。
 
 ## 快速部署（新机器 / 云服务器）
 
@@ -40,18 +106,14 @@
 
 手动测试：`python infini_launcher.py --force`（`--force` 忽略周末跳过）。
 
----
-
 ## 周末会不会自动启动？
 
 **不会。** 两层保护：
 
-1. **计划任务**只注册周一～周五 20:30（`register_task_v2.ps1` 里 `MON,TUE,WED,THU,FRI`）。
+1. **计划任务**只注册周一～周五（客户安装包默认 08:30，开发机默认 20:30）。
 2. **脚本运行时**若 `config.json` 里 `skip_weekends: true`（默认），周六日直接退出，退出码 **11**，写一行日志「周末跳过」。
 
 若要在周末手动试跑，双击 `test_run.bat` 或加参数 `--force`。
-
----
 
 ## 一、为什么不是「纯抓按钮句柄」
 
@@ -107,7 +169,7 @@ L2 相比旧版模拟鼠标的收益：
 | `test_run.bat` | 手动完整试跑（含周末 bypass） |
 | `uninstall.bat` | 删除计划任务 |
 | `open_cmd.bat` | 双击打开已定位到本目录的命令行（给没有「在终端中打开」的系统用） |
-| `register_task.bat` | 双击注册工作日 20:30 的计划任务（会要管理员权限） |
+| `register_task.bat` | 双击注册工作日计划任务（会要管理员权限） |
 | `register_task_v2.ps1` | 注册 `InfiniAutoStartV2` 计划任务 |
 | `logs/run_*.log` | 每次运行一份，含完整控件树 dump |
 | `logs/shot_*.png` | 失败现场和运行后的截图 |
@@ -143,7 +205,7 @@ powershell -ExecutionPolicy Bypass -File .\register_task_v2.ps1 -RemoveOld
 
 ### 腾讯云 / Windows Server 2012 R2
 
-**拷文件不等于会自动跑。** 必须改 `config.json`、云上装 Python、手动试跑成功，再注册计划任务，之后才是每个**工作日 20:30** 触发。
+**拷文件不等于会自动跑。** 必须改 `config.json`、云上装 Python、手动试跑成功，再注册计划任务，之后才是每个**工作日**触发。
 
 #### 1. 把 `v2` 整个目录拷到云上
 
@@ -151,7 +213,7 @@ powershell -ExecutionPolicy Bypass -File .\register_task_v2.ps1 -RemoveOld
 
 `C:\Program Files\InfiniTrader_WxyAllProgramBetaX64\auto_start\v2\`
 
-`__pycache__` 可以不拷。本地已经校准过的 `config.json` **要一起拷**（里面的偏移量带走），到云上只改路径那两行。
+`__pycache__` 可以不拷。本地已经校准过的 `config.json` **要一起拷**（里面的偏移量带走），到云上只改路径那两行。公开下载包里没有这份带密码的配置，需要你自己填。
 
 #### 2. 云上没有「在终端中打开」时怎么进这个目录
 
@@ -206,14 +268,14 @@ Pillow 可选，只影响失败时截图：`python -m pip install pillow`
 
 见下一节「定时启动」。
 
-## 定时启动（工作日 20:30）
+## 定时启动
 
 拷文件**不会**自动跑。必须注册一次 Windows 计划任务。本地和云上各做一遍。
 
 **最省事**：双击 `register_task.bat`（会要管理员权限），它会：
 
 - 注册任务 `InfiniAutoStartV2`
-- 每个**工作日 20:30** 跑 `start_v2.bat`
+- 每个**工作日**跑 `start_v2.bat`
 - 顺带禁用旧的 AHK 任务 `InfiniAutoStart`，避免两套一起杀进程
 
 命令行方式（管理员）：
@@ -228,7 +290,7 @@ powershell -ExecutionPolicy Bypass -File .\register_task_v2.ps1 -DisableOld
 powershell -ExecutionPolicy Bypass -File .\register_task_v2.ps1 -At 20:25 -DisableOld
 ```
 
-不必等到晚上，立刻试一次：
+不必等到点，立刻试一次：
 
 ```bat
 schtasks /Run /TN InfiniAutoStartV2
@@ -326,13 +388,12 @@ python infini_launcher.py --no-launch
 | `click_main_select_all` | 点完加载后是否还点主界面「全选」。**默认 `false`** |
 | `allow_physical_mouse` | 是否允许 L3 物理鼠标兜底，无人值守建议保持 `true` |
 | `timeouts.login_verify` | 每种登录方式提交后，等「面板出现或结算单弹出」的时间，默认 25。登录窗如果已经关掉，不再重填密码，改按 `panel_ready` 继续等，并扫描全部 `InfiniTrader.exe` |
-| `timeouts.panel_layout` | 冷启动后面板被挤成窄条时，等到客户区能包住「实例管理」「运行」的最长时间，默认 180。面板一开始就够宽会立刻继续 | 
+| `timeouts.panel_layout` | 冷启动后面板被挤成窄条时，等到客户区能包住「实例管理」「运行」的最长时间，默认 180。面板一开始就够宽会立刻继续 |
 | `timeouts.post_load_settle` | 实例管理弹窗关掉后、点运行前再等几秒，默认 2。太短会出现「部分实例未能成功创建」 |
 | `timeouts.settlement_wait` | 结算单出现前轮询前的短暂等待，默认 2 |
 | `timeouts.settlement_appear` | 轮询找第一张结算单的最长时间，默认 8；模拟盘没有会立刻跳过 |
 | `timeouts.settlement_next` | `settlement_count` 大于 1 时，上一张确认后等下一张的最长时间，默认 20。单账户不会用到 |
 | `settlement_count` | 登录后要确认几张结算单。单账户保持 `1`。登录两个期货账户的那台改成 `2`，每个账户各确认一次，不用另配账号密码 |
-| `timeouts.post_run_settle` | 点运行后等几秒再截图退出，默认 3 |
 | `settlement_offsets` | 结算单「确定」的位置。`confirm_ratio` 按窗口宽高比例，`confirm_from_bottom_right` 按距右下角像素，两个点都会试 |
 | `panel_offsets` | 相对 PythonGO 面板客户区的偏移，96 DPI 基准 |
 | `popup_offsets` | 相对实例管理弹窗客户区的偏移，`null` = 只走控件句柄 |

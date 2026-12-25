@@ -4,6 +4,7 @@ logs/
 __pycache__/
 *.pyc
 *.png
+!docs/*.png
 发布/
 _redist_cache/
 _package_stage/
